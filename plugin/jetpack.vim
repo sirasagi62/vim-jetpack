@@ -243,6 +243,9 @@ function! jetpack#clean_plugins() abort
     return
   endif
   for [pkg_name, pkg] in items(s:declared_packages)
+    if pkg.local
+      continue
+    endif
     if !isdirectory(pkg.path . '/.git')
       call delete(pkg.path, 'rf')
       continue
